@@ -1,0 +1,19 @@
+{% load static %} <!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <title>Formulário de Tarefa</title>
+    <link rel="stylesheet" href="{% static 'app_tarefas/style.css' %}">
+</head>
+<body>
+    <form method="post">
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <button type="submit">Salvar</button>
+
+        <a href="{% url 'app_tarefas:lista' %}">Cancelar e Voltar</a>
+    </form>
+</body>
+</html>

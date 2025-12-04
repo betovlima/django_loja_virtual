@@ -1,0 +1,66 @@
+{% load static %} <!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista de Produtos</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="{% static 'app_produtos/css/style.css' %}">
+</head>
+
+<body>
+    <div class="container mt-5">
+        <div class="row">
+            <div class="col-12">
+                <h1 class="text-center mb-4">
+                    <i class="bi bi-box-seam"></i> Lista de Produtos
+                </h1>
+
+                <div class="mb-4">
+                    <div class="input-group">
+                        <span class="input-group-text">
+                            <i class="bi bi-search"></i>
+                        </span>
+                        <input type="text"
+                               class="form-control"
+                               id="filtroDescricao"
+                               placeholder="Filtrar produtos por descrição..."
+                               autocomplete="off">
+                        <button class="btn btn-outline-secondary" type="button" id="limparFiltro">
+                            <i class="bi bi-x-circle"></i> Limpar
+                        </button>
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <small class="text-muted">
+                        <span id="totalProdutos">0</span> produto(s) encontrado(s)
+                    </small>
+                </div>
+
+                <div id="listaProdutos" class="row g-4 gy-5">
+                    </div>
+
+                <div id="mensagemVazio" class="text-center py-5 d-none">
+                    <i class="bi bi-inbox display-1 text-muted"></i>
+                    <p class="text-muted mt-3">Nenhum produto encontrado com esta descrição.</p>
+                </div>
+
+                <div id="loading" class="text-center py-5">
+                    <div class="spinner-border text-primary" role="status">
+                        <span class="visually-hidden">Carregando...</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script id="produtos-data" type="application/json">
+        {{ produtos_json | safe }}
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="{% static 'app_produtos/js/produtos.js' %}"></script>
+</body>
+</html>

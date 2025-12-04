@@ -1,0 +1,31 @@
+{% load static %} <!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <title>Lista de Tarefas - CRUD Django</title>
+    <link rel="stylesheet" href="{% static 'app_tarefas/style.css' %}">
+</head>
+<body>
+    <h1>📋 Lista de Tarefas</h1>
+    <p><a class="action-link" href="{% url 'app_tarefas:nova' %}">➕ Criar Nova Tarefa</a></p>
+
+    {% if tarefas %}
+        <ul>
+            {% for tarefa in tarefas %}
+                <li>
+                    <span>
+                        <strong>{{ tarefa.titulo }}</strong>
+                        {% if tarefa.concluida %}(CONCLUÍDA) ✅{% endif %}
+                    </span>
+                    <div>
+                        <a class="action-link edit-link" href="{% url 'app_tarefas:editar' tarefa.pk %}">✏️ Editar</a>
+                        <a class="action-link delete-button" href="{% url 'app_tarefas:apagar' tarefa.pk %}">🗑️ Apagar</a>
+                    </div>
+                </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>Não há tarefas registadas. Começa por criar uma!</p>
+    {% endif %}
+</body>
+</html>
